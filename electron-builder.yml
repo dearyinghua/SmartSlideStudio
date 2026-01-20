@@ -1,0 +1,26 @@
+appId: com.smartslide.studio
+productName: SmartSlide Studio
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+win:
+  target:
+    - nsis
+  icon: public/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+mac:
+  target:
+    - dmg
+  icon: public/icon.icns
+linux:
+  target:
+    - AppImage
+  icon: public/icon.png

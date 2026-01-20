@@ -1,0 +1,9 @@
+import './global.css';
+import './editor.css';
+import './toolbar.css';
+import './componentPanel.css';
+import './previewPanel.css';
+import './propertyPanel.css';
+import './textComponents.css';
+import './codeComponent.css';
+import './algorithmComponent.css';

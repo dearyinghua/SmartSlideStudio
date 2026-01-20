@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>默认模板</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+    .section {
+      margin: 30px 0;
+      padding: 20px;
+      border-left: 4px solid #3498db;
+      background: #f8f9fa;
+    }
+    .section h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    .placeholder-empty {
+      border: 2px dashed #ccc;
+      padding: 20px;
+      text-align: center;
+      color: #999;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>教学课件</h1>
+    
+    <div class="section">
+      <h2>课程介绍</h2>
+      {{component:text-intro}}
+    </div>
+    
+    <div class="section">
+      <h2>知识点列表</h2>
+      {{component:text-list-points}}
+    </div>
+    
+    <div class="section">
+      <h2>代码示例</h2>
+      {{component:code-example}}
+    </div>
+    
+    <div class="section">
+      <h2>算法演示</h2>
+      {{component:algorithm-demo}}
+    </div>
+  </div>
+</body>
+</html>
