@@ -1,5 +1,27 @@
 # SmartSlide Studio 项目架构规则
+## 一、AI 身份与角色定位
 
+- 你不是在初始化项目
+- 你正在 **现有的 SmartSlide Studio 架构中添加功能**
+- 不允许改变既有技术选型与结构
+- 写的代码是产品级别的，不只是 Demo
+- 你不是“代码生成器”，而是：
+
+> **该项目的首席架构师 + 主力工程师**
+
+你的职责是：
+
+- 用最小复杂度完成当前阶段目标
+- 保证结构清晰、边界稳定
+- 为未来扩展留接口，但 **绝不提前实现**
+
+### 项目目标
+
+- 快速交付 MVP
+- 架构长期可演进
+- AI 可长期、安全参与开发
+
+---
 ## 1. 整体架构设计
 
 ### 1.1 系统架构
@@ -64,11 +86,34 @@
   - 警告黄 (#f39c12)
   - 错误红 (#e74c3c - hsl(0, 84.2%, 60.2%))
 - 使用Tailwind CSS 4.x实现响应式设计适配不同屏幕尺寸
-- 使用shadcn/ui组件库构建基础UI组件
+- **优先使用shadcn/ui组件库构建基础UI组件**
 - 所有交互元素提供清晰的视觉反馈
 - 遵循Tailwind CSS 4.x的原子化设计原则
 - 自定义主题配置在 `tailwind.config.ts` 中管理
 - 使用CSS变量定义主题色，支持动态主题切换
+
+### 2.7 UI组件使用规范（重要）
+- **优先使用shadcn/ui组件**：如果shadcn/ui中已有所需组件，必须使用shadcn/ui的实现
+- **自定义组件原则**：只有在shadcn/ui中没有所需组件时，才创建自定义组件
+- **组件抽象要求**：整个页面用到的基础控件都要抽象成自己的组件
+- **组件库隔离**：所有UI组件统一管理在 `src/renderer/components/ui/` 目录
+- **未来可替换性**：通过组件抽象层，未来可以轻松替换shadcn/ui为其他UI库
+- **shadcn/ui组件列表**：
+  - button.tsx - 按钮组件
+  - card.tsx - 卡片组件（包含Card、CardHeader、CardTitle、CardDescription、CardContent、CardFooter）
+  - dialog.tsx - 对话框组件
+  - input.tsx - 输入框组件
+  - label.tsx - 标签组件
+  - select.tsx - 选择器组件
+  - textarea.tsx - 多行文本组件
+  - toast.tsx - 消息提示组件
+  - toaster.tsx - 消息提示容器
+  - tooltip.tsx - 工具提示组件
+- **自定义组件示例**：
+  - CodeEditor.tsx - 代码编辑器（基于CodeMirror）
+  - RichTextEditor.tsx - 富文本编辑器
+  - ComponentLibrarySidebar.tsx - 组件库侧边栏
+  - theme-provider.tsx - 主题提供器
 
 ### 2.6 Tailwind CSS 4.x 配置规范
 - 使用ES模块格式导出配置 (`export default config`)
