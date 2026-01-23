@@ -6,21 +6,22 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src/renderer'),
-      '@components': path.resolve(__dirname, './src/renderer/components'),
-      '@store': path.resolve(__dirname, './src/renderer/store'),
-      '@types': path.resolve(__dirname, './src/renderer/types'),
-      '@utils': path.resolve(__dirname, './src/renderer/utils'),
-      '@algorithms': path.resolve(__dirname, './src/renderer/algorithms'),
+      '@': path.resolve(__dirname, './src'),
+      '@main': path.resolve(__dirname, './src/main'),
+      '@renderer': path.resolve(__dirname, './src/renderer'),
       '@shared': path.resolve(__dirname, './src/shared'),
+      '@preload': path.resolve(__dirname, './src/preload'),
     },
   },
   server: {
-    port: 5173,
+    port: 5174,
+    strictPort: true,
   },
-  base: './',
   build: {
-    outDir: 'dist/renderer',
+    outDir: 'dist',
     emptyOutDir: true,
+  },
+  optimizeDeps: {
+    exclude: ['better-sqlite3'],
   },
 });

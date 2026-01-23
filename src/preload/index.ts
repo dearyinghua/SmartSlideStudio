@@ -1,24 +1,18 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
+// Expose protected methods that allow the renderer process to use
+// the ipcRenderer without exposing the entire object
 contextBridge.exposeInMainWorld('electronAPI', {
-  template: {
-    list: () => ipcRenderer.invoke('template:list'),
-    load: (templateId: string) =>
-      ipcRenderer.invoke('template:load', templateId),
-    save: (templateId: string, html: string) =>
-      ipcRenderer.invoke('template:save', templateId, html),
-    delete: (templateId: string) =>
-      ipcRenderer.invoke('template:delete', templateId),
-  },
-  component: {
-    validate: (component: any) =>
-      ipcRenderer.invoke('component:validate', component),
-  },
-  project: {
-    save: (projectData: any, filePath?: string) =>
-      ipcRenderer.invoke('project:save', projectData, filePath),
-    load: () => ipcRenderer.invoke('project:load'),
-    exportHtml: (htmlContent: string) =>
-      ipcRenderer.invoke('project:export-html', htmlContent),
-  },
+  getAppVersion: () => ipcRenderer.invoke('get-app-version'),
+  getPlatform: () => ipcRenderer.invoke('get-platform'),
 });
+
+// Type definitions for the exposed API
+declare global {
+  interface Window {
+    electronAPI: {
+      getAppVersion: () => Promise<string>;
+      getPlatform: () => Promise<string>;
+    };
+  }
+}

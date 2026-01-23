@@ -15,16 +15,25 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/renderer/*"],
-      "@components/*": ["src/renderer/components/*"],
-      "@store/*": ["src/renderer/store/*"],
-      "@types/*": ["src/renderer/types/*"],
-      "@utils/*": ["src/renderer/utils/*"],
-      "@algorithms/*": ["src/renderer/algorithms/*"]
+      "@/*": ["src/*"],
+      "@main/*": ["src/main/*"],
+      "@renderer/*": ["src/renderer/*"],
+      "@shared/*": ["src/shared/*"],
+      "@preload/*": ["src/preload/*"]
     }
   },
-  "include": ["src/renderer"],
+  "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

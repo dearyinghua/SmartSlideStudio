@@ -1,38 +1,35 @@
 # SmartSlide Studio
 
-SmartSlide Studio - 专业教学课件制作平台
-
-## 功能特性
-
-### 核心功能
-
-- **模板管理**: 创建、编辑、删除HTML模板
-- **组件库**: 丰富的占位符组件系统
-- **实时预览**: 在应用内实时预览课件效果
-- **导出功能**: 生成独立的HTML文件
-
-### 组件类型
-
-1. **文本组件**: 富文本编辑器，支持格式化
-2. **文本列表组件**: 动态列表项管理
-3. **代码组件**: 代码展示，支持C++/Python，语法高亮
-4. **算法动画组件**: 可视化算法演示
-
-### 算法支持
-
-- **排序算法**: 冒泡排序、快速排序、归并排序、堆排序
-- **数据结构**: 二叉树、链表、栈、队列、图
-- **路径查找**: BFS、DFS、Dijkstra、A\*
+SmartSlide Studio是一个面向教师的桌面应用程序，旨在帮助教师轻松创建交互式教学课件。
 
 ## 技术栈
 
-- **Electron**: 跨平台桌面应用框架
-- **React**: 用户界面框架
-- **TypeScript**: 类型安全的JavaScript
-- **Quill.js**: 富文本编辑器
-- **Prism.js**: 代码语法高亮
-- **Zustand**: 轻量级状态管理
-- **JSZip**: 项目文件打包
+- **框架**: Electron + TypeScript + React
+- **构建工具**: Vite
+- **样式方案**: Tailwind CSS + shadcn/ui
+- **状态管理**: Zustand
+- **路由**: React Router DOM
+- **编辑器**: CodeMirror
+- **数据库**: SQLite (桌面端) / IndexedDB (Web端预留)
+
+## 项目结构
+
+```
+src/
+├── main/           # Electron主进程代码
+│   └── database/   # 数据库实现
+├── renderer/       # React渲染进程代码
+│   ├── components/ # 可复用UI组件
+│   │   └── ui/    # shadcn/ui组件
+│   ├── pages/      # 页面组件
+│   ├── hooks/      # 自定义Hook
+│   ├── store/      # Zustand状态管理
+│   ├── services/   # 业务服务
+│   ├── utils/      # 工具函数
+│   └── types/      # 类型定义
+├── shared/         # 主进程与渲染进程共享代码
+└── preload/        # 预加载脚本
+```
 
 ## 开发指南
 
@@ -48,54 +45,54 @@ npm install
 npm run dev
 ```
 
-### 构建项目
+### Electron开发模式
+
+```bash
+npm run electron:dev
+```
+
+### 构建
 
 ```bash
 npm run build
 ```
 
-### 打包应用
+### 构建Electron应用
 
 ```bash
-npm run dist
+npm run electron:build
 ```
 
-## 项目结构
+### 代码检查
 
-```
-SmartSlideStudio/
-├── src/
-│   ├── main/              # Electron主进程
-│   ├── renderer/          # React渲染进程
-│   ├── preload/           # 预加载脚本
-│   └── shared/           # 共享代码
-├── templates/            # 模板文件
-├── public/              # 静态资源
-└── dist/               # 构建输出
+```bash
+npm run lint
 ```
 
-## 使用说明
+### 代码格式化
 
-1. **创建新项目**
-   - 选择模板或创建新模板
-   - 从组件库拖拽组件到模板
-   - 编辑组件内容
+```bash
+npm run format
+```
 
-2. **编辑组件**
-   - 点击组件进行编辑
-   - 在右侧属性面板修改参数
-   - 实时预览效果
+## 功能特性
 
-3. **保存项目**
-   - 点击工具栏"保存"按钮
-   - 选择保存位置
-   - 项目保存为.slideproj文件
+- 📝 模板管理：创建、编辑、删除课件模板
+- 📚 课件管理：基于模板创建课件
+- 🎨 富文本编辑器：支持多种组件类型
+- 💻 代码编辑器：支持语法高亮和代码格式化
+- 🔄 占位符系统：支持富文本、文本列表、代码组件
+- 👁️ 实时预览：预览课件效果
+- 💾 本地存储：SQLite数据库存储
 
-4. **导出课件**
-   - 点击"导出HTML"按钮
-   - 选择保存位置
-   - 生成独立的HTML文件
+## 开发规范
+
+- 使用TypeScript进行类型检查
+- 遵循ESLint和Prettier代码规范
+- 使用Zustand进行状态管理
+- 使用React Router DOM进行路由管理
+- 使用Tailwind CSS进行样式开发
 
 ## 许可证
 
-MIT License
+MIT
