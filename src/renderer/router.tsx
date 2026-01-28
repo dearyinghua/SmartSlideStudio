@@ -6,6 +6,7 @@ import CourseListPage from './pages/CourseListPage';
 import CourseEditPage from './pages/CourseEditPage';
 import PreviewPage from './pages/PreviewPage';
 import DemoPage from './pages/DemoPage';
+import RedesignedComponentsDemo from './pages/RedesignedComponentsDemo';
 import TailwindTest from './components/TailwindTest';
 import SimpleTest from './components/SimpleTest';
 import CSSDebug from './components/CSSDebug';
@@ -22,6 +23,7 @@ function AppRouter() {
       <Route path="/courses/:id/edit" element={<CourseEditPage />} />
       <Route path="/preview" element={<PreviewPage />} />
       <Route path="/demo" element={<DemoPage />} />
+      <Route path="/components" element={<RedesignedComponentsDemo />} />
       <Route path="/tailwind-test" element={<TailwindTest />} />
       <Route path="/simple-test" element={<SimpleTest />} />
       <Route path="/css-debug" element={<CSSDebug />} />
